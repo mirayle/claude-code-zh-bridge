@@ -6,7 +6,11 @@
 
 ---
 
-## 一、先说痛点与硬性要求
+## 一、先看实测效果与痛点
+
+![Claude Code 中英透明双语层演示](https://raw.githubusercontent.com/mirayle/claude-code-zh-bridge/main/assets/demo.gif)
+
+> 动图里直接打中文问 Claude“我现在输入的是什么国家的语言？”，Claude 明确回复收到的是纯英文（完全不知道你在用中文），同时底栏 Prompt Caching 命中率保持 **100%**。
 
 平时在 Linux 服务器上通过 SSH 跑命令行版 **Claude Code**，大家应该都纠结过一个问题：
 
