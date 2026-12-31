@@ -1,0 +1,14 @@
+{
+  "name": "local-translate-bridge",
+  "description": "Local zero-API hardened translate-bridge for Claude Code (English-only Claude isolation + bilingual terminal view).",
+  "owner": {
+    "name": "local"
+  },
+  "plugins": [
+    {
+      "name": "translate-bridge",
+      "source": "./",
+      "description": "Write to Claude in Simplified Chinese with strict pure-English isolation; read replies bilingually."
+    }
+  ]
+}

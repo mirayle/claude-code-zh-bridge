@@ -1,0 +1,98 @@
+{
+  "name": "translate-bridge",
+  "version": "1.3.4",
+  "description": "Write to Claude in Simplified Chinese with strict English-only isolation: prompts go to Claude in pure English, and assistant text replies are shown bilingually while tool calls remain natively folded and untouched. Defaults to local zero-API bridge (http://127.0.0.1:18787/v1).",
+  "author": {
+    "name": "xiaobaaaa (hardened for zero-Chinese-leak local bridge)"
+  },
+  "homepage": "https://github.com/xiaobaaaa/translate-bridge",
+  "license": "MIT",
+  "keywords": [
+    "translation",
+    "i18n",
+    "chinese",
+    "bilingual",
+    "mod"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Your language",
+      "description": "The language you write in and want replies shown in, named in English: Simplified Chinese, Japanese, Korean, Spanish, ...",
+      "default": "Simplified Chinese"
+    },
+    "apiKey": {
+      "type": "string",
+      "title": "API key",
+      "description": "Key for the translation API. Defaults to local-free-bridge when using the local bridge, or reads TRANSLATE_BRIDGE_API_KEY.",
+      "sensitive": true,
+      "required": false
+    },
+    "baseUrl": {
+      "type": "string",
+      "title": "API base URL",
+      "description": "Any OpenAI-compatible API; /chat/completions is appended.",
+      "default": "http://127.0.0.1:18787/v1"
+    },
+    "model": {
+      "type": "string",
+      "title": "Model",
+      "description": "The model that translates. Defaults to free-translate for the local bridge.",
+      "default": "free-translate"
+    },
+    "extraBody": {
+      "type": "string",
+      "title": "Extra request fields (JSON)",
+      "description": "Optional JSON object merged into every request, such as {\"temperature\": 0}.",
+      "default": ""
+    },
+    "fallback": {
+      "type": "string",
+      "title": "Fallback providers",
+      "description": "Providers tried in order when the one before fails, comma-separated: local, deepseek, zhipu, qwen, openai, openrouter, ollama.",
+      "default": ""
+    },
+    "models": {
+      "type": "string",
+      "title": "Model per provider",
+      "description": "Models for named providers, such as qwen=qwen-flash, ollama=qwen3:8b.",
+      "default": ""
+    },
+    "deepseekApiKey": {
+      "type": "string",
+      "title": "DeepSeek API key",
+      "description": "Key used when deepseek is a fallback or picked with /translate provider.",
+      "sensitive": true,
+      "required": false
+    },
+    "zhipuApiKey": {
+      "type": "string",
+      "title": "Zhipu (GLM) API key",
+      "description": "Key used when zhipu is a fallback or picked with /translate provider.",
+      "sensitive": true,
+      "required": false
+    },
+    "qwenApiKey": {
+      "type": "string",
+      "title": "Qwen (Alibaba Cloud Model Studio) API key",
+      "description": "Key used when qwen is a fallback or picked with /translate provider.",
+      "sensitive": true,
+      "required": false
+    },
+    "openaiApiKey": {
+      "type": "string",
+      "title": "OpenAI API key",
+      "description": "Key used when openai is a fallback or picked with /translate provider.",
+      "sensitive": true,
+      "required": false
+    },
+    "openrouterApiKey": {
+      "type": "string",
+      "title": "OpenRouter API key",
+      "description": "Key used when openrouter is a fallback or picked with /translate provider.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

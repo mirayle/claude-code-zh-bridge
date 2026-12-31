@@ -1,0 +1,19 @@
+# Runtime artifacts & downloaded models
+models/
+llama-bin/
+*.gguf
+*.gguf.part
+*.log
+*.pid
+
+# Local generated service files
+bridge/*.service
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+.env
+.env.*

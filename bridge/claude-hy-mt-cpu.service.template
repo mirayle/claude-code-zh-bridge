@@ -1,0 +1,13 @@
+[Unit]
+Description=Local Pure-CPU HY-MT1.5-1.8B Translation Engine for Claude Code (0 GPU VRAM)
+After=network.target
+
+[Service]
+Type=simple
+Environment=CUDA_VISIBLE_DEVICES=
+ExecStart={{INSTALL_DIR}}/llama-bin/llama-server --host 127.0.0.1 --port {{LLAMA_PORT}} -m {{MODEL_PATH}} -ngl 0 -t {{THREADS}} -c 4096 --parallel 2 --cont-batching --no-webui
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

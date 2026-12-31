@@ -1,0 +1,15 @@
+[Unit]
+Description=Local Zero-API OpenAI-compatible Translation Bridge for Claude Code
+After=network-online.target claude-hy-mt-cpu.service
+
+[Service]
+Type=simple
+ExecStart={{NODE_BIN}} {{INSTALL_DIR}}/bridge/server.mjs
+Environment=TRANSLATE_BRIDGE_HOST=127.0.0.1
+Environment=TRANSLATE_BRIDGE_PORT={{BRIDGE_PORT}}
+Environment=HYMT_SERVER_URL=http://127.0.0.1:{{LLAMA_PORT}}
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
