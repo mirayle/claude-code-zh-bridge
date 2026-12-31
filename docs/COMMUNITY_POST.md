@@ -62,24 +62,7 @@ Claude Code 从 `v2.1.287` 开始默认支持进程内 **Mods（JS/TS 插件中�
 
 ## 三、架构图与 3 处关键工程加固
 
-```text
-用户中文输入
-   │
-   ▼
-[Claude Code Mod: prompt.submit] ──(检测到任意汉字即触发; 异常时 { drop } 熔断防泄露)
-   │ OpenAI /v1/chat/completions
-   ▼
-[本地零依赖桥接 server.mjs (127.0.0.1:18787)] ──(代码/路径/参数占位符保护 + LRU 缓存)
-   │ 纯 CPU 推理 (0 MiB GPU VRAM)
-   ▼
-[llama-server (127.0.0.1:18788) + HY-MT1.5-1.8B]
-   │ 返回纯英文并还原代码占位符
-   ▼
-[Claude Code 主会话] ──(100% 纯英文上下文 / Prompt Caching & Thinking 100% 无损)
-   │ 纯英文文本回复（工具调用保持原生折叠，不打扰视线也不浪费算力）
-   ▼
-[Claude Code Mod: ui.render] ──(代码块跳过不翻，正文英译中，按段中英对照或纯中文展示)
-```
+![Claude Code 中英透明双语中间层架构](https://raw.githubusercontent.com/mirayle/claude-code-zh-bridge/main/assets/architecture.png)
 
 我在开源原版基础上做了 **3 处实战级加固**：
 

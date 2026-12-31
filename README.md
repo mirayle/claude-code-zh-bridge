@@ -25,17 +25,7 @@
 
 ## 工作原理
 
-```mermaid
-flowchart LR
-    U["用户中文输入"] --> M1["Mod: prompt.submit\n(检测任意汉字即触发)"]
-    M1 -->|OpenAI API| B["本地零依赖桥接\n127.0.0.1:18787/v1\n(占位符保护 + LRU缓存)"]
-    B -->|纯CPU推理 0 VRAM| L["llama-server\n127.0.0.1:18788\nHY-MT1.5-1.8B"]
-    L -->|纯英文| B --> M1
-    M1 -->|100%纯英文| C["Claude Code 核心会话\n(Prompt Cache & Thinking 100%无损)"]
-    C -->|纯英文回复| M2["Mod: ui.render\n(不修改底层英文历史 / 工具调用保持默认折叠)"]
-    M2 -->|代码块原样跳过 / 正文英译中| B
-    B -->|中文译文| M2 --> UI["终端中英对照 / 纯中文展示"]
-```
+![Claude Code 中英透明双语中间层架构](assets/architecture.png)
 
 ## 为什么选这条架构？
 
